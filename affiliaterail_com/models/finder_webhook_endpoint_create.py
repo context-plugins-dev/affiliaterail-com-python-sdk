@@ -3,14 +3,17 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.kind1 import Kind1, Kind1OrStr
+from .enums.kind_finder_webhook_endpoint_create import (
+    KindFinderWebhookEndpointCreate,
+    KindFinderWebhookEndpointCreateOrStr,
+)
 
 
 class FinderWebhookEndpointCreate(SdkBaseModel):
     url: str
     """A public https:// address"""
 
-    kind: Kind1OrStr = Kind1.WEBHOOK
+    kind: KindFinderWebhookEndpointCreateOrStr = KindFinderWebhookEndpointCreate.WEBHOOK
     event_types: Optional[list[str]] = UNSET
     """Event names from the catalogue on the webhooks docs page. Leave empty for every event."""
 
@@ -20,6 +23,6 @@ class FinderWebhookEndpointCreate(SdkBaseModel):
 
 class FinderWebhookEndpointCreateDict(TypedDict):
     url: str
-    kind: NotRequired[Kind1OrStr]
+    kind: NotRequired[KindFinderWebhookEndpointCreateOrStr]
     event_types: NotRequired[list[str]]
     livemode: NotRequired[bool]

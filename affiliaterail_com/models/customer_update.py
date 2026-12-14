@@ -6,14 +6,14 @@ from pydantic import EmailStr
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .enums.status2_affiliaterail_com_customers_api import Status2AffiliaterailComCustomersApiOrStr
+from .enums.status_customer_update import StatusCustomerUpdateOrStr
 
 
 class CustomerUpdate(SdkBaseModel):
     email: OptionalNullable[EmailStr] = UNSET
     name: OptionalNullable[str] = UNSET
     identifier: OptionalNullable[str] = UNSET
-    status: Optional[Status2AffiliaterailComCustomersApiOrStr] = UNSET
+    status: Optional[StatusCustomerUpdateOrStr] = UNSET
     """``refunded`` is written by the refund itself"""
 
     partner_id: Optional[str] = UNSET
@@ -27,6 +27,6 @@ class CustomerUpdateDict(TypedDict):
     email: NotRequired[EmailStr | None]
     name: NotRequired[str | None]
     identifier: NotRequired[str | None]
-    status: NotRequired[Status2AffiliaterailComCustomersApiOrStr]
+    status: NotRequired[StatusCustomerUpdateOrStr]
     partner_id: NotRequired[str]
     metadata: NotRequired[dict[str, Any] | None]

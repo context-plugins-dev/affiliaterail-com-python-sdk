@@ -24,7 +24,7 @@ from ..models.program_list import ProgramList
 from ..models.program_update import ProgramUpdate, ProgramUpdateDict
 from ..models.unions.expand import Expand, ExpandDict
 from ..models.unions.include import Include, IncludeDict
-from ..models.unions.include1 import Include1, Include1Dict
+from ..models.unions.include_get_v1_programs_by_id import IncludeGetV1ProgramsById, IncludeGetV1ProgramsByIdDict
 from ..server.server import Server
 
 
@@ -75,7 +75,7 @@ class Programs:
         id_: str,
         *,
         expand: Expand | ExpandDict | None = None,
-        include: Include1 | Include1Dict | None = None,
+        include: IncludeGetV1ProgramsById | IncludeGetV1ProgramsByIdDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> Program:
         """**Scope:** ``read``
@@ -174,7 +174,7 @@ class AsyncPrograms:
         id_: str,
         *,
         expand: Expand | ExpandDict | None = None,
-        include: Include1 | Include1Dict | None = None,
+        include: IncludeGetV1ProgramsById | IncludeGetV1ProgramsByIdDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Program:
         """**Scope:** ``read``
@@ -274,7 +274,7 @@ class ProgramsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         id_: str,
         *,
         expand: Expand | ExpandDict | None = None,
-        include: Include1 | Include1Dict | None = None,
+        include: IncludeGetV1ProgramsById | IncludeGetV1ProgramsByIdDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[Program, GetV1ProgramsByIdErrorBody]:
         """**Scope:** ``read``
@@ -294,7 +294,7 @@ class ProgramsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             path_params=[param[str]("id", id_)],
             query_params=[
                 param[Expand | ExpandDict | None]("expand[]", expand),
-                param[Include1 | Include1Dict | None]("include[]", include),
+                param[IncludeGetV1ProgramsById | IncludeGetV1ProgramsByIdDict | None]("include[]", include),
             ],
             auth_scheme=self._auth.bearer_auth,
             decoder=json_decoder[Program],
@@ -374,7 +374,7 @@ class AsyncProgramsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         id_: str,
         *,
         expand: Expand | ExpandDict | None = None,
-        include: Include1 | Include1Dict | None = None,
+        include: IncludeGetV1ProgramsById | IncludeGetV1ProgramsByIdDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Program, GetV1ProgramsByIdErrorBody]:
         """**Scope:** ``read``
@@ -394,7 +394,7 @@ class AsyncProgramsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             path_params=[param[str]("id", id_)],
             query_params=[
                 param[Expand | ExpandDict | None]("expand[]", expand),
-                param[Include1 | Include1Dict | None]("include[]", include),
+                param[IncludeGetV1ProgramsById | IncludeGetV1ProgramsByIdDict | None]("include[]", include),
             ],
             auth_scheme=self._auth.bearer_auth,
             decoder=async_json_decoder[Program],

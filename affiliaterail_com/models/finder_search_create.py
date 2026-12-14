@@ -4,14 +4,14 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.type3 import Type3OrStr
+from .enums.type_finder_search_create import TypeFinderSearchCreateOrStr
 
 
 class FinderSearchCreate(SdkBaseModel):
     brand_id: Optional[str] = UNSET
     """Which brand. Defaults to the organization's oldest."""
 
-    type_: Type3OrStr = Field(alias="type")
+    type_: TypeFinderSearchCreateOrStr = Field(alias="type")
     """``topic``: who writes about a subject. ``competitor``: who promotes a competitor. ``lookalike``: YouTube channels
     like one you name."""
 
@@ -25,6 +25,6 @@ class FinderSearchCreate(SdkBaseModel):
 
 class FinderSearchCreateDict(TypedDict):
     brand_id: NotRequired[str]
-    type_: Type3OrStr
+    type_: TypeFinderSearchCreateOrStr
     seed: str
     country: NotRequired[str]

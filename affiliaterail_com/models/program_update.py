@@ -4,14 +4,14 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .enums.payout_term import PayoutTermOrStr
-from .enums.status_affiliaterail_com_programs_api import StatusAffiliaterailComProgramsApiOrStr
+from .enums.status_sequence import StatusSequenceOrStr
 
 
 class ProgramUpdate(SdkBaseModel):
     name: Optional[str] = UNSET
     product_name: Optional[str] = UNSET
     website_url: Optional[str] = UNSET
-    status: Optional[StatusAffiliaterailComProgramsApiOrStr] = UNSET
+    status: Optional[StatusSequenceOrStr] = UNSET
     terms_url: OptionalNullable[str] = UNSET
     cookie_days: Optional[int] = UNSET
     commission_on_net_revenue: Optional[bool] = UNSET
@@ -29,7 +29,7 @@ class ProgramUpdateDict(TypedDict):
     name: NotRequired[str]
     product_name: NotRequired[str]
     website_url: NotRequired[str]
-    status: NotRequired[StatusAffiliaterailComProgramsApiOrStr]
+    status: NotRequired[StatusSequenceOrStr]
     terms_url: NotRequired[str | None]
     cookie_days: NotRequired[int]
     commission_on_net_revenue: NotRequired[bool]

@@ -7,7 +7,7 @@ from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
 from .enums.processor import ProcessorOrStr
-from .enums.status1 import Status1OrStr
+from .enums.status_refunded import StatusRefundedOrStr
 from .enums.tracked_by import TrackedByOrStr
 
 
@@ -37,7 +37,7 @@ class Customer(SdkBaseModel):
     email: str | None
     name: str | None
     identifier: str | None
-    status: Status1OrStr
+    status: StatusRefundedOrStr
     tracked_by: TrackedByOrStr
     lead_at: RFC3339DateTime | None
     """ISO-8601, UTC"""
@@ -69,7 +69,7 @@ class CustomerDict(TypedDict):
     email: str | None
     name: str | None
     identifier: str | None
-    status: Status1OrStr
+    status: StatusRefundedOrStr
     tracked_by: TrackedByOrStr
     lead_at: RFC3339DateTime | None
     converted_at: RFC3339DateTime | None

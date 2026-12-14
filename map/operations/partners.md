@@ -28,7 +28,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/partners`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_v1_partners(program_id: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, status: Status1AffiliaterailComPartnersApiOrStr | None = None, group_id: str | None = None, email: str | None = None, handle: str | None = None, search: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_v1_partners(program_id: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, status: StatusPendingOrStr | None = None, group_id: str | None = None, email: str | None = None, handle: str | None = None, search: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `program_id`
 - **Params**: `program_id` — query · `limit` — query · `starting_after` — query · `ending_before` — query · `expand` — query `expand[]` · `include` — query `include[]` · `status` — query · `group_id` — query · `email` — query · `handle` — query · `search` — query
 - **Returns (parsed)**: `PartnerList`
@@ -42,7 +42,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ExpandDict` | `affiliaterail_com/models/unions/expand.py` |
 | `Include` | `affiliaterail_com/models/unions/include.py` |
 | `IncludeDict` | `affiliaterail_com/models/unions/include.py` |
-| `Status1AffiliaterailComPartnersApiOrStr` | `affiliaterail_com/models/enums/status1_affiliaterail_com_partners_api.py` |
+| `StatusPendingOrStr` | `affiliaterail_com/models/enums/status_pending.py` |
 | `PartnerList` | `affiliaterail_com/models/partner_list.py` |
 | `GetV1PartnersErrorBody` | `affiliaterail_com/errors/get_v1_partners_error.py` |
 | `Error` | `affiliaterail_com/models/error.py` |
@@ -79,7 +79,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `Partner`
 - **Returns (raw)**: `ApiResult[Partner, PostV1PartnersErrorBody]`
 - **Error**: `PostV1PartnersErrorBody` — **Case A (typed)**
-- **Error arms**: `Error` [400, 401, 403, 404, 422, 429] · `V1Partners409Error1` [409] · `RawError` [anything unmapped]
+- **Error arms**: `Error` [400, 401, 403, 404, 422, 429] · `V1Partners409ErrorPostV1Partners` [409] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -88,7 +88,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `Partner` | `affiliaterail_com/models/partner.py` |
 | `PostV1PartnersErrorBody` | `affiliaterail_com/errors/post_v1_partners_error.py` |
 | `Error` | `affiliaterail_com/models/error.py` |
-| `V1Partners409Error1` | `affiliaterail_com/models/v1_partners409_error1.py` |
+| `V1Partners409ErrorPostV1Partners` | `affiliaterail_com/models/v1_partners409_error_post_v1_partners.py` |
 
 ### client.partners.post_v1_partners_by_id
 

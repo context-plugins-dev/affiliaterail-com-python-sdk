@@ -37,8 +37,8 @@ from ..models.commission_decision import CommissionDecision, CommissionDecisionD
 from ..models.commission_list import CommissionList
 from ..models.commission_reject import CommissionReject, CommissionRejectDict
 from ..models.enums.kind import KindOrStr
-from ..models.enums.status2 import Status2OrStr
 from ..models.enums.status_affiliaterail_com_commissions_api import StatusAffiliaterailComCommissionsApiOrStr
+from ..models.enums.status_get_v1_commissions_maturing import StatusGetV1CommissionsMaturingOrStr
 from ..models.maturing_commission_list import MaturingCommissionList
 from ..models.unions.expand import Expand, ExpandDict
 from ..models.unions.include import Include, IncludeDict
@@ -150,7 +150,7 @@ class Commissions:
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
         partner_id: str | None = None,
-        status: Status2OrStr | None = None,
+        status: StatusGetV1CommissionsMaturingOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> MaturingCommissionList:
         """Commissions whose ``mature_at`` falls inside the inclusive range, oldest first, straight off the maturity
@@ -386,7 +386,7 @@ class AsyncCommissions:
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
         partner_id: str | None = None,
-        status: Status2OrStr | None = None,
+        status: StatusGetV1CommissionsMaturingOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MaturingCommissionList:
         """Commissions whose ``mature_at`` falls inside the inclusive range, oldest first, straight off the maturity
@@ -624,7 +624,7 @@ class CommissionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
         partner_id: str | None = None,
-        status: Status2OrStr | None = None,
+        status: StatusGetV1CommissionsMaturingOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[MaturingCommissionList, GetV1CommissionsMaturingErrorBody]:
         """Commissions whose ``mature_at`` falls inside the inclusive range, oldest first, straight off the maturity
@@ -663,7 +663,7 @@ class CommissionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
                 param[Expand | ExpandDict | None]("expand[]", expand),
                 param[Include | IncludeDict | None]("include[]", include),
                 param[str | None]("partner_id", partner_id),
-                param[Status2OrStr | None]("status", status),
+                param[StatusGetV1CommissionsMaturingOrStr | None]("status", status),
             ],
             auth_scheme=self._auth.bearer_auth,
             decoder=json_decoder[MaturingCommissionList],
@@ -866,7 +866,7 @@ class AsyncCommissionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
         partner_id: str | None = None,
-        status: Status2OrStr | None = None,
+        status: StatusGetV1CommissionsMaturingOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MaturingCommissionList, GetV1CommissionsMaturingErrorBody]:
         """Commissions whose ``mature_at`` falls inside the inclusive range, oldest first, straight off the maturity
@@ -905,7 +905,7 @@ class AsyncCommissionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
                 param[Expand | ExpandDict | None]("expand[]", expand),
                 param[Include | IncludeDict | None]("include[]", include),
                 param[str | None]("partner_id", partner_id),
-                param[Status2OrStr | None]("status", status),
+                param[StatusGetV1CommissionsMaturingOrStr | None]("status", status),
             ],
             auth_scheme=self._auth.bearer_auth,
             decoder=async_json_decoder[MaturingCommissionList],

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .branch1 import Branch1, Branch1Dict
+from .branch_without_position import BranchWithoutPosition, BranchWithoutPositionDict
 from .enums.action import Action, ActionOrStr
 from .enums.approval_mode import ApprovalMode, ApprovalModeOrStr
 from .enums.rate_type import RateType, RateTypeOrStr
@@ -34,7 +34,7 @@ class RuleCreate(SdkBaseModel):
     approval_delay_days: OptionalNullable[int] = UNSET
     priority: int = 100
     status: StatusAffiliaterailComCommissionRulesApiOrStr = StatusAffiliaterailComCommissionRulesApi.ACTIVE
-    branches: Optional[list[Branch1]] = UNSET
+    branches: Optional[list[BranchWithoutPosition]] = UNSET
 
 
 class RuleCreateDict(TypedDict):
@@ -51,4 +51,4 @@ class RuleCreateDict(TypedDict):
     approval_delay_days: NotRequired[int | None]
     priority: NotRequired[int]
     status: NotRequired[StatusAffiliaterailComCommissionRulesApiOrStr]
-    branches: NotRequired[list[Branch1Dict]]
+    branches: NotRequired[list[BranchWithoutPositionDict]]

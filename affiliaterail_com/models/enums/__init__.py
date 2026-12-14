@@ -15,15 +15,7 @@ from .has_email import HasEmail, HasEmailOrStr
 from .hide_reason import HideReason, HideReasonOrStr
 from .interval import Interval, IntervalOrStr
 from .kind import Kind, KindOrStr
-from .kind1 import Kind1, Kind1OrStr
-from .kind1_affiliaterail_com_recruit_affiliates_ai_api import (
-    Kind1AffiliaterailComRecruitAffiliatesAiApi,
-    Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr,
-)
-from .kind2 import Kind2, Kind2OrStr
-from .kind3 import Kind3, Kind3OrStr
-from .kind5 import Kind5, Kind5OrStr
-from .kind7 import Kind7, Kind7OrStr
+from .kind_actor import KindActor, KindActorOrStr
 from .kind_affiliaterail_com_recruit_affiliates_ai_api import (
     KindAffiliaterailComRecruitAffiliatesAiApi,
     KindAffiliaterailComRecruitAffiliatesAiApiOrStr,
@@ -36,6 +28,11 @@ from .kind_affiliaterail_com_resources_api import (
     KindAffiliaterailComResourcesApi,
     KindAffiliaterailComResourcesApiOrStr,
 )
+from .kind_duration import KindDuration, KindDurationOrStr
+from .kind_finder_clone_seed import KindFinderCloneSeed, KindFinderCloneSeedOrStr
+from .kind_finder_webhook_endpoint_create import KindFinderWebhookEndpointCreate, KindFinderWebhookEndpointCreateOrStr
+from .kind_search import KindSearch, KindSearchOrStr
+from .kind_source import KindSource, KindSourceOrStr
 from .last_direction import LastDirection, LastDirectionOrStr
 from .method import Method, MethodOrStr
 from .op import Op, OpOrStr
@@ -46,7 +43,7 @@ from .previous import Previous, PreviousOrStr
 from .processor import Processor, ProcessorOrStr
 from .rate_type import RateType, RateTypeOrStr
 from .reason import Reason, ReasonOrStr
-from .reason1 import Reason1, Reason1OrStr
+from .reason_do_not_contact import ReasonDoNotContact, ReasonDoNotContactOrStr
 from .refunded import Refunded, RefundedOrStr
 from .role import Role, RoleOrStr
 from .severity import Severity, SeverityOrStr
@@ -54,30 +51,11 @@ from .size_band import SizeBand, SizeBandOrStr
 from .size_preference import SizePreference, SizePreferenceOrStr
 from .sort import Sort, SortOrStr
 from .stage import Stage, StageOrStr
-from .stage7 import Stage7, Stage7OrStr
-from .stage12 import Stage12, Stage12OrStr
+from .stage_finder_stage_change import StageFinderStageChange, StageFinderStageChangeOrStr
+from .stage_get_v1_finder_lanes import StageGetV1FinderLanes, StageGetV1FinderLanesOrStr
 from .state import State, StateOrStr
-from .state1 import State1, State1OrStr
+from .state_finder_search import StateFinderSearch, StateFinderSearchOrStr
 from .status import Status, StatusOrStr
-from .status1 import Status1, Status1OrStr
-from .status1_affiliaterail_com_messaging_api import (
-    Status1AffiliaterailComMessagingApi,
-    Status1AffiliaterailComMessagingApiOrStr,
-)
-from .status1_affiliaterail_com_partners_api import (
-    Status1AffiliaterailComPartnersApi,
-    Status1AffiliaterailComPartnersApiOrStr,
-)
-from .status1_affiliaterail_com_risk_api import Status1AffiliaterailComRiskApi, Status1AffiliaterailComRiskApiOrStr
-from .status2 import Status2, Status2OrStr
-from .status2_affiliaterail_com_customers_api import (
-    Status2AffiliaterailComCustomersApi,
-    Status2AffiliaterailComCustomersApiOrStr,
-)
-from .status2_affiliaterail_com_partners_api import (
-    Status2AffiliaterailComPartnersApi,
-    Status2AffiliaterailComPartnersApiOrStr,
-)
 from .status_affiliaterail_com_commission_rules_api import (
     StatusAffiliaterailComCommissionRulesApi,
     StatusAffiliaterailComCommissionRulesApiOrStr,
@@ -106,10 +84,6 @@ from .status_affiliaterail_com_payouts_api import (
     StatusAffiliaterailComPayoutsApi,
     StatusAffiliaterailComPayoutsApiOrStr,
 )
-from .status_affiliaterail_com_programs_api import (
-    StatusAffiliaterailComProgramsApi,
-    StatusAffiliaterailComProgramsApiOrStr,
-)
 from .status_affiliaterail_com_recruit_affiliates_ai_api import (
     StatusAffiliaterailComRecruitAffiliatesAiApi,
     StatusAffiliaterailComRecruitAffiliatesAiApiOrStr,
@@ -127,6 +101,13 @@ from .status_affiliaterail_com_tax_forms_api import (
     StatusAffiliaterailComTaxFormsApi,
     StatusAffiliaterailComTaxFormsApiOrStr,
 )
+from .status_customer_update import StatusCustomerUpdate, StatusCustomerUpdateOrStr
+from .status_get_v1_commissions_maturing import StatusGetV1CommissionsMaturing, StatusGetV1CommissionsMaturingOrStr
+from .status_open import StatusOpen, StatusOpenOrStr
+from .status_partner_create import StatusPartnerCreate, StatusPartnerCreateOrStr
+from .status_pending import StatusPending, StatusPendingOrStr
+from .status_refunded import StatusRefunded, StatusRefundedOrStr
+from .status_sequence import StatusSequence, StatusSequenceOrStr
 from .strictness import Strictness, StrictnessOrStr
 from .term import Term, TermOrStr
 from .tracked_by import TrackedBy, TrackedByOrStr
@@ -136,19 +117,16 @@ from .trigger_affiliaterail_com_messaging_api import (
     TriggerAffiliaterailComMessagingApiOrStr,
 )
 from .type import Type, TypeOrStr
-from .type1 import Type1, Type1OrStr
-from .type1_affiliaterail_com_tax_forms_api import (
-    Type1AffiliaterailComTaxFormsApi,
-    Type1AffiliaterailComTaxFormsApiOrStr,
-)
-from .type2 import Type2, Type2OrStr
-from .type3 import Type3, Type3OrStr
 from .type_affiliaterail_com_tax_forms_api import TypeAffiliaterailComTaxFormsApi, TypeAffiliaterailComTaxFormsApiOrStr
+from .type_error_model import TypeErrorModel, TypeErrorModelOrStr
+from .type_finder_deal_rate import TypeFinderDealRate, TypeFinderDealRateOrStr
+from .type_finder_search import TypeFinderSearch, TypeFinderSearchOrStr
+from .type_finder_search_create import TypeFinderSearchCreate, TypeFinderSearchCreateOrStr
 from .verdict import Verdict, VerdictOrStr
 from .verification import Verification, VerificationOrStr
 from .view import View, ViewOrStr
-from .view1 import View1, View1OrStr
-from .view2 import View2, View2OrStr
+from .view_get_v1_finder_saved import ViewGetV1FinderSaved, ViewGetV1FinderSavedOrStr
+from .view_get_v1_finder_threads import ViewGetV1FinderThreads, ViewGetV1FinderThreadsOrStr
 
 __all__ = [
     "Action",
@@ -184,25 +162,25 @@ __all__ = [
     "Interval",
     "IntervalOrStr",
     "Kind",
-    "Kind1",
-    "Kind1AffiliaterailComRecruitAffiliatesAiApi",
-    "Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr",
-    "Kind1OrStr",
-    "Kind2",
-    "Kind2OrStr",
-    "Kind3",
-    "Kind3OrStr",
-    "Kind5",
-    "Kind5OrStr",
-    "Kind7",
-    "Kind7OrStr",
+    "KindActor",
+    "KindActorOrStr",
     "KindAffiliaterailComRecruitAffiliatesAiApi",
     "KindAffiliaterailComRecruitAffiliatesAiApiOrStr",
     "KindAffiliaterailComRecruitAffiliatesWebhooksApi",
     "KindAffiliaterailComRecruitAffiliatesWebhooksApiOrStr",
     "KindAffiliaterailComResourcesApi",
     "KindAffiliaterailComResourcesApiOrStr",
+    "KindDuration",
+    "KindDurationOrStr",
+    "KindFinderCloneSeed",
+    "KindFinderCloneSeedOrStr",
+    "KindFinderWebhookEndpointCreate",
+    "KindFinderWebhookEndpointCreateOrStr",
     "KindOrStr",
+    "KindSearch",
+    "KindSearchOrStr",
+    "KindSource",
+    "KindSourceOrStr",
     "LastDirection",
     "LastDirectionOrStr",
     "Method",
@@ -222,8 +200,8 @@ __all__ = [
     "RateType",
     "RateTypeOrStr",
     "Reason",
-    "Reason1",
-    "Reason1OrStr",
+    "ReasonDoNotContact",
+    "ReasonDoNotContactOrStr",
     "ReasonOrStr",
     "Refunded",
     "RefundedOrStr",
@@ -238,30 +216,16 @@ __all__ = [
     "Sort",
     "SortOrStr",
     "Stage",
-    "Stage12",
-    "Stage12OrStr",
-    "Stage7",
-    "Stage7OrStr",
+    "StageFinderStageChange",
+    "StageFinderStageChangeOrStr",
+    "StageGetV1FinderLanes",
+    "StageGetV1FinderLanesOrStr",
     "StageOrStr",
     "State",
-    "State1",
-    "State1OrStr",
+    "StateFinderSearch",
+    "StateFinderSearchOrStr",
     "StateOrStr",
     "Status",
-    "Status1",
-    "Status1AffiliaterailComMessagingApi",
-    "Status1AffiliaterailComMessagingApiOrStr",
-    "Status1AffiliaterailComPartnersApi",
-    "Status1AffiliaterailComPartnersApiOrStr",
-    "Status1AffiliaterailComRiskApi",
-    "Status1AffiliaterailComRiskApiOrStr",
-    "Status1OrStr",
-    "Status2",
-    "Status2AffiliaterailComCustomersApi",
-    "Status2AffiliaterailComCustomersApiOrStr",
-    "Status2AffiliaterailComPartnersApi",
-    "Status2AffiliaterailComPartnersApiOrStr",
-    "Status2OrStr",
     "StatusAffiliaterailComCommissionRulesApi",
     "StatusAffiliaterailComCommissionRulesApiOrStr",
     "StatusAffiliaterailComCommissionsApi",
@@ -276,8 +240,6 @@ __all__ = [
     "StatusAffiliaterailComPayoutBatchesApiOrStr",
     "StatusAffiliaterailComPayoutsApi",
     "StatusAffiliaterailComPayoutsApiOrStr",
-    "StatusAffiliaterailComProgramsApi",
-    "StatusAffiliaterailComProgramsApiOrStr",
     "StatusAffiliaterailComRecruitAffiliatesAiApi",
     "StatusAffiliaterailComRecruitAffiliatesAiApiOrStr",
     "StatusAffiliaterailComRecruitAffiliatesWebhooksApi",
@@ -288,7 +250,21 @@ __all__ = [
     "StatusAffiliaterailComRiskApiOrStr",
     "StatusAffiliaterailComTaxFormsApi",
     "StatusAffiliaterailComTaxFormsApiOrStr",
+    "StatusCustomerUpdate",
+    "StatusCustomerUpdateOrStr",
+    "StatusGetV1CommissionsMaturing",
+    "StatusGetV1CommissionsMaturingOrStr",
+    "StatusOpen",
+    "StatusOpenOrStr",
     "StatusOrStr",
+    "StatusPartnerCreate",
+    "StatusPartnerCreateOrStr",
+    "StatusPending",
+    "StatusPendingOrStr",
+    "StatusRefunded",
+    "StatusRefundedOrStr",
+    "StatusSequence",
+    "StatusSequenceOrStr",
     "Strictness",
     "StrictnessOrStr",
     "Term",
@@ -300,25 +276,25 @@ __all__ = [
     "TriggerAffiliaterailComMessagingApiOrStr",
     "TriggerOrStr",
     "Type",
-    "Type1",
-    "Type1AffiliaterailComTaxFormsApi",
-    "Type1AffiliaterailComTaxFormsApiOrStr",
-    "Type1OrStr",
-    "Type2",
-    "Type2OrStr",
-    "Type3",
-    "Type3OrStr",
     "TypeAffiliaterailComTaxFormsApi",
     "TypeAffiliaterailComTaxFormsApiOrStr",
+    "TypeErrorModel",
+    "TypeErrorModelOrStr",
+    "TypeFinderDealRate",
+    "TypeFinderDealRateOrStr",
+    "TypeFinderSearch",
+    "TypeFinderSearchCreate",
+    "TypeFinderSearchCreateOrStr",
+    "TypeFinderSearchOrStr",
     "TypeOrStr",
     "Verdict",
     "VerdictOrStr",
     "Verification",
     "VerificationOrStr",
     "View",
-    "View1",
-    "View1OrStr",
-    "View2",
-    "View2OrStr",
+    "ViewGetV1FinderSaved",
+    "ViewGetV1FinderSavedOrStr",
+    "ViewGetV1FinderThreads",
+    "ViewGetV1FinderThreadsOrStr",
     "ViewOrStr",
 ]

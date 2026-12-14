@@ -6,7 +6,7 @@ from pydantic import EmailStr, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
-from .enums.status1_affiliaterail_com_partners_api import Status1AffiliaterailComPartnersApiOrStr
+from .enums.status_pending import StatusPendingOrStr
 from .partner_stats import PartnerStats, PartnerStatsDict
 
 
@@ -32,7 +32,7 @@ class Partner(SdkBaseModel):
     handle: str
     """The ``?ref=`` value"""
 
-    status: Status1AffiliaterailComPartnersApiOrStr
+    status: StatusPendingOrStr
     decline_reason: str | None
     suspension_reason: str | None
     currency: str
@@ -74,7 +74,7 @@ class PartnerDict(TypedDict):
     country_code: str | None
     language_code: str | None
     handle: str
-    status: Status1AffiliaterailComPartnersApiOrStr
+    status: StatusPendingOrStr
     decline_reason: str | None
     suspension_reason: str | None
     currency: str

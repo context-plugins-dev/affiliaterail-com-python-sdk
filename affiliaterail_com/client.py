@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -44,7 +45,7 @@ from .core import (
     RetryOptionsOrDict,
     SdkHook,
     SdkHooksDict,
-    no_auth,
+    UnconfiguredAuthScheme,
     param,
 )
 
@@ -59,7 +60,7 @@ class AffiliaterailComClient(BaseAffiliaterailComClient[RawClient]):
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        bearer_auth: str | None = None,
+        bearer_auth: str | Callable[[], str] | None = None,
     ) -> None:
         super().__init__(
             base_url=base_url, timeout=timeout, retry_options=retry_options, logging_options=logging_options
@@ -78,7 +79,13 @@ class AffiliaterailComClient(BaseAffiliaterailComClient[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
-        self._auth = AuthSchemes(bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth)
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("AFFILIATERAIL_COM_BEARER_AUTH", "").strip() or None
+        self._auth = AuthSchemes(
+            bearer_auth=(
+                BearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
+        )
 
     @cached_property
     def api_keys(self) -> ApiKeys:

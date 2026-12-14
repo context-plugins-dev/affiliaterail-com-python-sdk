@@ -1582,7 +1582,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_v1_commissions_maturing(program_id: str, from_: str, to: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, partner_id: str | None = None, status: Status2OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> MaturingCommissionList</code></summary>
+<summary><code>def get_v1_commissions_maturing(program_id: str, from_: str, to: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, partner_id: str | None = None, status: StatusGetV1CommissionsMaturingOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> MaturingCommissionList</code></summary>
 
 <dl>
 <dd>
@@ -1647,7 +1647,7 @@ except ApiError as e:
 | <code>expand</code> | <code>[Expand](affiliaterail_com/models/unions/expand.py) \| [ExpandDict](affiliaterail_com/models/unions/expand.py) \| None</code> | Relations to embed: partner, customer, sale, payout, rule<br>**Default**: <code>None</code> |
 | <code>include</code> | <code>[Include](affiliaterail_com/models/unions/include.py) \| [IncludeDict](affiliaterail_com/models/unions/include.py) \| None</code> | Nothing to include on this resource<br>**Default**: <code>None</code> |
 | <code>partner_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
-| <code>status</code> | <code>[Status2OrStr](affiliaterail_com/models/enums/status2.py) \| None</code> | Default: both<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusGetV1CommissionsMaturingOrStr](affiliaterail_com/models/enums/status_get_v1_commissions_maturing.py) \| None</code> | Default: both<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](affiliaterail_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -2458,7 +2458,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_v1_customers(program_id: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, partner_id: str | None = None, status: Status1OrStr | None = None, email: str | None = None, external_customer_id: str | None = None, request_options: RequestOptionsOrDict | None = None) -> CustomerList</code></summary>
+<summary><code>def get_v1_customers(program_id: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, partner_id: str | None = None, status: StatusRefundedOrStr | None = None, email: str | None = None, external_customer_id: str | None = None, request_options: RequestOptionsOrDict | None = None) -> CustomerList</code></summary>
 
 <dl>
 <dd>
@@ -2517,7 +2517,7 @@ except ApiError as e:
 | <code>expand</code> | <code>[Expand](affiliaterail_com/models/unions/expand.py) \| [ExpandDict](affiliaterail_com/models/unions/expand.py) \| None</code> | Relations to embed: partner, referral, link<br>**Default**: <code>None</code> |
 | <code>include</code> | <code>[Include](affiliaterail_com/models/unions/include.py) \| [IncludeDict](affiliaterail_com/models/unions/include.py) \| None</code> | Nothing to include on this resource<br>**Default**: <code>None</code> |
 | <code>partner_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
-| <code>status</code> | <code>[Status1OrStr](affiliaterail_com/models/enums/status1.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusRefundedOrStr](affiliaterail_com/models/enums/status_refunded.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>email</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>external_customer_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](affiliaterail_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -4260,7 +4260,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_v1_partners(program_id: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, status: Status1AffiliaterailComPartnersApiOrStr | None = None, group_id: str | None = None, email: str | None = None, handle: str | None = None, search: str | None = None, request_options: RequestOptionsOrDict | None = None) -> PartnerList</code></summary>
+<summary><code>def get_v1_partners(program_id: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, status: StatusPendingOrStr | None = None, group_id: str | None = None, email: str | None = None, handle: str | None = None, search: str | None = None, request_options: RequestOptionsOrDict | None = None) -> PartnerList</code></summary>
 
 <dl>
 <dd>
@@ -4316,7 +4316,7 @@ except ApiError as e:
 | <code>ending_before</code> | <code>str \| None</code> | Object id; returns the page before it (newer)<br>**Default**: <code>None</code> |
 | <code>expand</code> | <code>[Expand](affiliaterail_com/models/unions/expand.py) \| [ExpandDict](affiliaterail_com/models/unions/expand.py) \| None</code> | Relations to embed: group<br>**Default**: <code>None</code> |
 | <code>include</code> | <code>[Include](affiliaterail_com/models/unions/include.py) \| [IncludeDict](affiliaterail_com/models/unions/include.py) \| None</code> | Extras to include: stats, tags<br>**Default**: <code>None</code> |
-| <code>status</code> | <code>[Status1AffiliaterailComPartnersApiOrStr](affiliaterail_com/models/enums/status1_affiliaterail_com_partners_api.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusPendingOrStr](affiliaterail_com/models/enums/status_pending.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>group_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>email</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>handle</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
@@ -4510,7 +4510,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 403, 404, 422, 429 | <code>[Error](affiliaterail_com/models/error.py)</code> |
-| 409 | <code>[V1Partners409Error1](affiliaterail_com/models/v1_partners409_error1.py)</code> |
+| 409 | <code>[V1Partners409ErrorPostV1Partners](affiliaterail_com/models/v1_partners409_error_post_v1_partners.py)</code> |
 | anything unmapped | <code>[RawError](affiliaterail_com/core/results.py)</code> |
 
 </dd>
@@ -5305,7 +5305,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_v1_programs_by_id(id_: str, *, expand: Expand | ExpandDict | None = None, include: Include1 | Include1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> Program</code></summary>
+<summary><code>def get_v1_programs_by_id(id_: str, *, expand: Expand | ExpandDict | None = None, include: IncludeGetV1ProgramsById | IncludeGetV1ProgramsByIdDict | None = None, request_options: RequestOptionsOrDict | None = None) -> Program</code></summary>
 
 <dl>
 <dd>
@@ -5357,7 +5357,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | Prefixed id (`prg_…`) |
 | <code>expand</code> | <code>[Expand](affiliaterail_com/models/unions/expand.py) \| [ExpandDict](affiliaterail_com/models/unions/expand.py) \| None</code> | No relations on this resource<br>**Default**: <code>None</code> |
-| <code>include</code> | <code>[Include1](affiliaterail_com/models/unions/include1.py) \| [Include1Dict](affiliaterail_com/models/unions/include1.py) \| None</code> | Extras to include: stats<br>**Default**: <code>None</code> |
+| <code>include</code> | <code>[IncludeGetV1ProgramsById](affiliaterail_com/models/unions/include_get_v1_programs_by_id.py) \| [IncludeGetV1ProgramsByIdDict](affiliaterail_com/models/unions/include_get_v1_programs_by_id.py) \| None</code> | Extras to include: stats<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](affiliaterail_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -6770,7 +6770,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_v1_finder_credits_ledger(*, kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> FinderCreditEntryPage</code></summary>
+<summary><code>def get_v1_finder_credits_ledger(*, kind: KindSearchOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> FinderCreditEntryPage</code></summary>
 
 <dl>
 <dd>
@@ -6822,7 +6822,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>kind</code> | <code>[Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr](affiliaterail_com/models/enums/kind1_affiliaterail_com_recruit_affiliates_ai_api.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>kind</code> | <code>[KindSearchOrStr](affiliaterail_com/models/enums/kind_search.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>limit</code> | <code>str \| None</code> | 1 to 100, default 25<br>**Default**: <code>None</code> |
 | <code>cursor</code> | <code>str \| None</code> | `next_cursor` from the previous page, with the same filters<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](affiliaterail_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -7112,7 +7112,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_v1_finder_lanes(*, brand_id: str | None = None, stage: Stage12OrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> FinderLanePage</code></summary>
+<summary><code>def get_v1_finder_lanes(*, brand_id: str | None = None, stage: StageGetV1FinderLanesOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> FinderLanePage</code></summary>
 
 <dl>
 <dd>
@@ -7167,7 +7167,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>brand_id</code> | <code>str \| None</code> | Which brand. Defaults to the organization's oldest.<br>**Default**: <code>None</code> |
-| <code>stage</code> | <code>[Stage12OrStr](affiliaterail_com/models/enums/stage12.py) \| None</code> | Only this stage's lanes<br>**Default**: <code>None</code> |
+| <code>stage</code> | <code>[StageGetV1FinderLanesOrStr](affiliaterail_com/models/enums/stage_get_v1_finder_lanes.py) \| None</code> | Only this stage's lanes<br>**Default**: <code>None</code> |
 | <code>limit</code> | <code>str \| None</code> | 1 to 100, default 25<br>**Default**: <code>None</code> |
 | <code>cursor</code> | <code>str \| None</code> | `next_cursor` from the previous page, with the same filters<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](affiliaterail_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -7910,7 +7910,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_v1_finder_saved(*, brand_id: str | None = None, view: View1OrStr | None = None, channel: ChannelOrStr | None = None, fit: FitOrStr | None = None, search: str | None = None, country: str | None = None, language: str | None = None, competitor: str | None = None, stage: StageOrStr | None = None, has_email: HasEmailOrStr | None = None, assignee: str | None = None, list_id: str | None = None, sort: SortOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> FinderSavedProspectPage</code></summary>
+<summary><code>def get_v1_finder_saved(*, brand_id: str | None = None, view: ViewGetV1FinderSavedOrStr | None = None, channel: ChannelOrStr | None = None, fit: FitOrStr | None = None, search: str | None = None, country: str | None = None, language: str | None = None, competitor: str | None = None, stage: StageOrStr | None = None, has_email: HasEmailOrStr | None = None, assignee: str | None = None, list_id: str | None = None, sort: SortOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> FinderSavedProspectPage</code></summary>
 
 <dl>
 <dd>
@@ -7967,7 +7967,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>brand_id</code> | <code>str \| None</code> | Which brand. Defaults to the organization's oldest.<br>**Default**: <code>None</code> |
-| <code>view</code> | <code>[View1OrStr](affiliaterail_com/models/enums/view1.py) \| None</code> | Default `saved`<br>**Default**: <code>None</code> |
+| <code>view</code> | <code>[ViewGetV1FinderSavedOrStr](affiliaterail_com/models/enums/view_get_v1_finder_saved.py) \| None</code> | Default `saved`<br>**Default**: <code>None</code> |
 | <code>channel</code> | <code>[ChannelOrStr](affiliaterail_com/models/enums/channel.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>fit</code> | <code>[FitOrStr](affiliaterail_com/models/enums/fit.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>search</code> | <code>str \| None</code> | Matches a name, domain or handle<br>**Default**: <code>None</code> |
@@ -8524,7 +8524,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_v1_finder_threads(*, view: View2OrStr | None = None, filter_: FilterOrStr | None = None, inbox_id: str | None = None, owner_user_id: str | None = None, stage: StageOrStr | None = None, campaign_id: str | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> FinderThreadPage</code></summary>
+<summary><code>def get_v1_finder_threads(*, view: ViewGetV1FinderThreadsOrStr | None = None, filter_: FilterOrStr | None = None, inbox_id: str | None = None, owner_user_id: str | None = None, stage: StageOrStr | None = None, campaign_id: str | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> FinderThreadPage</code></summary>
 
 <dl>
 <dd>
@@ -8580,7 +8580,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>view</code> | <code>[View2OrStr](affiliaterail_com/models/enums/view2.py) \| None</code> | `replies` (the default): every thread they've written on. `needs_reply`: their message is the latest and it's interested or a question. `snoozed`, or `all` for everything sent.<br>**Default**: <code>None</code> |
+| <code>view</code> | <code>[ViewGetV1FinderThreadsOrStr](affiliaterail_com/models/enums/view_get_v1_finder_threads.py) \| None</code> | `replies` (the default): every thread they've written on. `needs_reply`: their message is the latest and it's interested or a question. `snoozed`, or `all` for everything sent.<br>**Default**: <code>None</code> |
 | <code>filter_</code> | <code>[FilterOrStr](affiliaterail_com/models/enums/filter.py) \| None</code> | One kind of reply<br>**Default**: <code>None</code> |
 | <code>inbox_id</code> | <code>str \| None</code> | One mailbox, from `GET /settings`<br>**Default**: <code>None</code> |
 | <code>owner_user_id</code> | <code>str \| None</code> | A teammate's `user_id` from `GET /team`, or `unassigned`<br>**Default**: <code>None</code> |
@@ -9766,7 +9766,7 @@ Moves a saved prospect to another stage, and into one of its lanes if you send `
 ```python
 try:
     response = client.recruit_affiliates_ai.post_v1_finder_pipeline_by_discovery_id_stage(
-        "fdi_7uSyy9FqVLCFWrdPeZaK", FinderStageChange(stage=Stage7.SAVED)
+        "fdi_7uSyy9FqVLCFWrdPeZaK", FinderStageChange(stage=StageFinderStageChange.SAVED)
     )
     # TODO: Handle 'response' of type FinderStageResult
 except ApiError as e:
@@ -9778,7 +9778,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.recruit_affiliates_ai.post_v1_finder_pipeline_by_discovery_id_stage(
-        "fdi_7uSyy9FqVLCFWrdPeZaK", FinderStageChange(stage=Stage7.SAVED)
+        "fdi_7uSyy9FqVLCFWrdPeZaK", FinderStageChange(stage=StageFinderStageChange.SAVED)
     )
     # TODO: Handle 'response' of type FinderStageResult
 except ApiError as e:
@@ -10384,7 +10384,7 @@ A test key answers a `queued` search that is stored nowhere and never runs. It s
 ```python
 try:
     response = client.recruit_affiliates_ai.post_v1_finder_searches(
-        FinderSearchCreate(type_=Type3.TOPIC, seed="some example string")
+        FinderSearchCreate(type_=TypeFinderSearchCreate.TOPIC, seed="some example string")
     )
     # TODO: Handle 'response' of type FinderSearch
 except ApiError as e:
@@ -10396,7 +10396,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.recruit_affiliates_ai.post_v1_finder_searches(
-        FinderSearchCreate(type_=Type3.TOPIC, seed="some example string")
+        FinderSearchCreate(type_=TypeFinderSearchCreate.TOPIC, seed="some example string")
     )
     # TODO: Handle 'response' of type FinderSearch
 except ApiError as e:
@@ -11333,7 +11333,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Risk](affiliaterail_com/apis/risk.py)
 
 <details>
-<summary><code>def get_v1_risk_flags(program_id: str, *, status: Status1AffiliaterailComRiskApiOrStr | None = None, partner_id: str | None = None, limit: str | None = None, offset: str | None = None, request_options: RequestOptionsOrDict | None = None) -> RiskFlagList</code></summary>
+<summary><code>def get_v1_risk_flags(program_id: str, *, status: StatusOpenOrStr | None = None, partner_id: str | None = None, limit: str | None = None, offset: str | None = None, request_options: RequestOptionsOrDict | None = None) -> RiskFlagList</code></summary>
 
 <dl>
 <dd>
@@ -11386,7 +11386,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>program_id</code> | <code>str</code> | Value sent with the request. |
-| <code>status</code> | <code>[Status1AffiliaterailComRiskApiOrStr](affiliaterail_com/models/enums/status1_affiliaterail_com_risk_api.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusOpenOrStr](affiliaterail_com/models/enums/status_open.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>partner_id</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>limit</code> | <code>str \| None</code> | 1 to 100, default 50<br>**Default**: <code>None</code> |
 | <code>offset</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |

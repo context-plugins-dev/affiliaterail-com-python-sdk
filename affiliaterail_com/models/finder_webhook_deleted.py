@@ -13,10 +13,10 @@ class FinderWebhookDeleted(SdkBaseModel):
     """Prefixed id (``fwe_…``)"""
 
     object_: Literal["finder_webhook_endpoint"] = Field(default="finder_webhook_endpoint", alias="object")
-    deleted: Literal["True"] = "True"
+    deleted: Literal[True] = True
 
 
 class FinderWebhookDeletedDict(TypedDict):
     id: str
     object_: Literal["finder_webhook_endpoint"]
-    deleted: Literal["True"]
+    deleted: Literal[True]

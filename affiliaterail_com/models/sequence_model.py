@@ -7,7 +7,7 @@ from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
 from .counts import Counts, CountsDict
-from .enums.status1_affiliaterail_com_messaging_api import Status1AffiliaterailComMessagingApiOrStr
+from .enums.status_sequence import StatusSequenceOrStr
 from .enums.trigger_affiliaterail_com_messaging_api import TriggerAffiliaterailComMessagingApiOrStr
 
 
@@ -20,7 +20,7 @@ class SequenceModel(SdkBaseModel):
     """Prefixed id (``prg_…``)"""
 
     name: str
-    status: Status1AffiliaterailComMessagingApiOrStr
+    status: StatusSequenceOrStr
     trigger: TriggerAffiliaterailComMessagingApiOrStr
     trigger_days: int | None
     steps: int
@@ -37,7 +37,7 @@ class SequenceModelDict(TypedDict):
     object_: Literal["sequence"]
     program_id: str
     name: str
-    status: Status1AffiliaterailComMessagingApiOrStr
+    status: StatusSequenceOrStr
     trigger: TriggerAffiliaterailComMessagingApiOrStr
     trigger_days: int | None
     steps: int

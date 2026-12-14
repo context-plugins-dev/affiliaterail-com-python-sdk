@@ -28,7 +28,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/customers`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_v1_customers(program_id: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, partner_id: str | None = None, status: Status1OrStr | None = None, email: str | None = None, external_customer_id: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_v1_customers(program_id: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, partner_id: str | None = None, status: StatusRefundedOrStr | None = None, email: str | None = None, external_customer_id: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `program_id`
 - **Params**: `program_id` — query · `limit` — query · `starting_after` — query · `ending_before` — query · `expand` — query `expand[]` · `include` — query `include[]` · `partner_id` — query · `status` — query · `email` — query · `external_customer_id` — query
 - **Returns (parsed)**: `CustomerList`
@@ -42,7 +42,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ExpandDict` | `affiliaterail_com/models/unions/expand.py` |
 | `Include` | `affiliaterail_com/models/unions/include.py` |
 | `IncludeDict` | `affiliaterail_com/models/unions/include.py` |
-| `Status1OrStr` | `affiliaterail_com/models/enums/status1.py` |
+| `StatusRefundedOrStr` | `affiliaterail_com/models/enums/status_refunded.py` |
 | `CustomerList` | `affiliaterail_com/models/customer_list.py` |
 | `GetV1CustomersErrorBody` | `affiliaterail_com/errors/get_v1_customers_error.py` |
 | `Error` | `affiliaterail_com/models/error.py` |

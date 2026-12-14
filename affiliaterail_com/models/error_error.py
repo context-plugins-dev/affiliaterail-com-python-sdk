@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .error1 import Error1, Error1Dict
+from .error_with_type import ErrorWithType, ErrorWithTypeDict
 
 
 class ErrorError(SdkBaseModel):
-    error: Error1
+    error: ErrorWithType
 
 
 class ErrorErrorDict(TypedDict):
-    error: Error1Dict
+    error: ErrorWithTypeDict

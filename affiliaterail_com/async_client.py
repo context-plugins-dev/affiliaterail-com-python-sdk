@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -36,15 +37,15 @@ from .base_client import DEFAULT_TIMEOUT, BaseAffiliaterailComClient
 from .core import (
     OPERATING_SYSTEM,
     PYTHON_RUNTIME,
+    AsyncBearerAuthScheme,
     AsyncHttpClient,
     AsyncHttpx2Client,
     AsyncRawClient,
     AsyncSdkHook,
     AsyncSdkHooksDict,
-    BearerAuthScheme,
     LoggingOptionsOrDict,
     RetryOptionsOrDict,
-    no_auth,
+    UnconfiguredAuthScheme,
     param,
 )
 
@@ -59,7 +60,7 @@ class AsyncAffiliaterailComClient(BaseAffiliaterailComClient[AsyncRawClient]):
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        bearer_auth: str | None = None,
+        bearer_auth: str | Callable[[], Awaitable[str]] | None = None,
     ) -> None:
         super().__init__(
             base_url=base_url, timeout=timeout, retry_options=retry_options, logging_options=logging_options
@@ -80,7 +81,13 @@ class AsyncAffiliaterailComClient(BaseAffiliaterailComClient[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
-        self._auth = AsyncAuthSchemes(bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth)
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("AFFILIATERAIL_COM_BEARER_AUTH", "").strip() or None
+        self._auth = AsyncAuthSchemes(
+            bearer_auth=(
+                AsyncBearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
+        )
 
     @cached_property
     def api_keys(self) -> AsyncApiKeys:

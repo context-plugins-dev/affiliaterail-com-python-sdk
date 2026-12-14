@@ -8,7 +8,7 @@ from .author import Author, AuthorDict
 from .balance import Balance, BalanceDict
 from .balance_list import BalanceList, BalanceListDict
 from .branch import Branch, BranchDict
-from .branch1 import Branch1, Branch1Dict
+from .branch_without_position import BranchWithoutPosition, BranchWithoutPositionDict
 from .brand import Brand, BrandDict
 from .campaign import Campaign, CampaignDict
 from .campaign_list import CampaignList, CampaignListDict
@@ -24,9 +24,9 @@ from .commission_list import CommissionList, CommissionListDict
 from .commission_reject import CommissionReject, CommissionRejectDict
 from .competitor import Competitor, CompetitorDict
 from .condition import Condition, ConditionDict
-from .condition1 import Condition1, Condition1Dict
-from .condition2 import Condition2, Condition2Dict
-from .condition3 import Condition3, Condition3Dict
+from .condition_rule_branch import ConditionRuleBranch, ConditionRuleBranchDict
+from .condition_rule_branch_with_any import ConditionRuleBranchWithAny, ConditionRuleBranchWithAnyDict
+from .condition_rule_branch_with_not import ConditionRuleBranchWithNot, ConditionRuleBranchWithNotDict
 from .count_delta import CountDelta, CountDeltaDict
 from .counts import Counts, CountsDict
 from .coupon import Coupon, CouponDict
@@ -43,21 +43,24 @@ from .datum import Datum, DatumDict
 from .deal import Deal, DealDict
 from .deleted import Deleted, DeletedDict
 from .do_not_contact import DoNotContact, DoNotContactDict
-from .do_not_contact1 import DoNotContact1, DoNotContact1Dict
+from .do_not_contact_finder_prospect_update import (
+    DoNotContactFinderProspectUpdate,
+    DoNotContactFinderProspectUpdateDict,
+)
 from .drill_down_config import DrillDownConfig, DrillDownConfigDict
 from .duration import Duration, DurationDict
 from .entry import Entry, EntryDict
 from .error import Error, ErrorDict
-from .error1 import Error1, Error1Dict
-from .error1_affiliaterail_com_tax_forms_api import (
-    Error1AffiliaterailComTaxFormsApi,
-    Error1AffiliaterailComTaxFormsApiDict,
-)
 from .error_affiliaterail_com_recruit_affiliates_webhooks_api import (
     ErrorAffiliaterailComRecruitAffiliatesWebhooksApi,
     ErrorAffiliaterailComRecruitAffiliatesWebhooksApiDict,
 )
 from .error_error import ErrorError, ErrorErrorDict
+from .error_with_type import ErrorWithType, ErrorWithTypeDict
+from .error_with_type_affiliaterail_com_tax_forms_api import (
+    ErrorWithTypeAffiliaterailComTaxFormsApi,
+    ErrorWithTypeAffiliaterailComTaxFormsApiDict,
+)
 from .excluded import Excluded, ExcludedDict
 from .finder_activity import FinderActivity, FinderActivityDict
 from .finder_activity_page import FinderActivityPage, FinderActivityPageDict
@@ -242,9 +245,21 @@ from .tax_form_status import TaxFormStatus, TaxFormStatusDict
 from .tax_form_status_list import TaxFormStatusList, TaxFormStatusListDict
 from .tier import Tier, TierDict
 from .understood import Understood, UnderstoodDict
-from .unions import Condition4, Condition4Dict, Expand, ExpandDict, Include, Include1, Include1Dict, IncludeDict
+from .unions import (
+    ConditionRuleBranchAnyOf,
+    ConditionRuleBranchAnyOfDict,
+    Expand,
+    ExpandDict,
+    Include,
+    IncludeDict,
+    IncludeGetV1ProgramsById,
+    IncludeGetV1ProgramsByIdDict,
+)
 from .v1_partners409_error import V1Partners409Error, V1Partners409ErrorDict
-from .v1_partners409_error1 import V1Partners409Error1, V1Partners409Error1Dict
+from .v1_partners409_error_post_v1_partners import (
+    V1Partners409ErrorPostV1Partners,
+    V1Partners409ErrorPostV1PartnersDict,
+)
 from .v1_partners_sso_request import V1PartnersSsoRequest, V1PartnersSsoRequestDict
 from .v1_sales_refund_request import V1SalesRefundRequest, V1SalesRefundRequestDict
 from .v1_webhook_deliveries_replay_response import (
@@ -284,9 +299,9 @@ __all__ = [
     "BalanceList",
     "BalanceListDict",
     "Branch",
-    "Branch1",
-    "Branch1Dict",
     "BranchDict",
+    "BranchWithoutPosition",
+    "BranchWithoutPositionDict",
     "Brand",
     "BrandDict",
     "Campaign",
@@ -316,15 +331,15 @@ __all__ = [
     "Competitor",
     "CompetitorDict",
     "Condition",
-    "Condition1",
-    "Condition1Dict",
-    "Condition2",
-    "Condition2Dict",
-    "Condition3",
-    "Condition3Dict",
-    "Condition4",
-    "Condition4Dict",
     "ConditionDict",
+    "ConditionRuleBranch",
+    "ConditionRuleBranchAnyOf",
+    "ConditionRuleBranchAnyOfDict",
+    "ConditionRuleBranchDict",
+    "ConditionRuleBranchWithAny",
+    "ConditionRuleBranchWithAnyDict",
+    "ConditionRuleBranchWithNot",
+    "ConditionRuleBranchWithNotDict",
     "CountDelta",
     "CountDeltaDict",
     "Counts",
@@ -356,9 +371,9 @@ __all__ = [
     "Deleted",
     "DeletedDict",
     "DoNotContact",
-    "DoNotContact1",
-    "DoNotContact1Dict",
     "DoNotContactDict",
+    "DoNotContactFinderProspectUpdate",
+    "DoNotContactFinderProspectUpdateDict",
     "DrillDownConfig",
     "DrillDownConfigDict",
     "Duration",
@@ -366,15 +381,15 @@ __all__ = [
     "Entry",
     "EntryDict",
     "Error",
-    "Error1",
-    "Error1AffiliaterailComTaxFormsApi",
-    "Error1AffiliaterailComTaxFormsApiDict",
-    "Error1Dict",
     "ErrorAffiliaterailComRecruitAffiliatesWebhooksApi",
     "ErrorAffiliaterailComRecruitAffiliatesWebhooksApiDict",
     "ErrorDict",
     "ErrorError",
     "ErrorErrorDict",
+    "ErrorWithType",
+    "ErrorWithTypeAffiliaterailComTaxFormsApi",
+    "ErrorWithTypeAffiliaterailComTaxFormsApiDict",
+    "ErrorWithTypeDict",
     "Excluded",
     "ExcludedDict",
     "Expand",
@@ -588,9 +603,9 @@ __all__ = [
     "InboundSigningUpdate",
     "InboundSigningUpdateDict",
     "Include",
-    "Include1",
-    "Include1Dict",
     "IncludeDict",
+    "IncludeGetV1ProgramsById",
+    "IncludeGetV1ProgramsByIdDict",
     "Link",
     "LinkCreate",
     "LinkCreateDict",
@@ -744,9 +759,9 @@ __all__ = [
     "Understood",
     "UnderstoodDict",
     "V1Partners409Error",
-    "V1Partners409Error1",
-    "V1Partners409Error1Dict",
     "V1Partners409ErrorDict",
+    "V1Partners409ErrorPostV1Partners",
+    "V1Partners409ErrorPostV1PartnersDict",
     "V1PartnersSsoRequest",
     "V1PartnersSsoRequestDict",
     "V1SalesRefundRequest",
@@ -774,10 +789,10 @@ __all__ = [
 ]
 
 Branch.model_rebuild()
-Branch1.model_rebuild()
-Condition1.model_rebuild()
-Condition2.model_rebuild()
-Condition3.model_rebuild()
+BranchWithoutPosition.model_rebuild()
+ConditionRuleBranch.model_rebuild()
+ConditionRuleBranchWithAny.model_rebuild()
+ConditionRuleBranchWithNot.model_rebuild()
 Rule.model_rebuild()
 RuleBranch.model_rebuild()
 RuleCreate.model_rebuild()

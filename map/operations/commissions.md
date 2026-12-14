@@ -56,7 +56,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/commissions/maturing`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_v1_commissions_maturing(program_id: str, from_: str, to: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, partner_id: str | None = None, status: Status2OrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_v1_commissions_maturing(program_id: str, from_: str, to: str, *, limit: str | None = None, starting_after: str | None = None, ending_before: str | None = None, expand: Expand | ExpandDict | None = None, include: Include | IncludeDict | None = None, partner_id: str | None = None, status: StatusGetV1CommissionsMaturingOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `program_id`, `from_`, `to`
 - **Params**: `program_id` — query · `from_` — query `from` · `to` — query · `limit` — query · `starting_after` — query · `ending_before` — query · `expand` — query `expand[]` · `include` — query `include[]` · `partner_id` — query · `status` — query
 - **Returns (parsed)**: `MaturingCommissionList`
@@ -70,7 +70,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ExpandDict` | `affiliaterail_com/models/unions/expand.py` |
 | `Include` | `affiliaterail_com/models/unions/include.py` |
 | `IncludeDict` | `affiliaterail_com/models/unions/include.py` |
-| `Status2OrStr` | `affiliaterail_com/models/enums/status2.py` |
+| `StatusGetV1CommissionsMaturingOrStr` | `affiliaterail_com/models/enums/status_get_v1_commissions_maturing.py` |
 | `MaturingCommissionList` | `affiliaterail_com/models/maturing_commission_list.py` |
 | `GetV1CommissionsMaturingErrorBody` | `affiliaterail_com/errors/get_v1_commissions_maturing_error.py` |
 | `Error` | `affiliaterail_com/models/error.py` |

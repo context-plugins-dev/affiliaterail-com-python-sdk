@@ -4,7 +4,7 @@ from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
 from .enums.rate_type import RateTypeOrStr
-from .unions.condition4 import Condition4, Condition4Dict
+from .unions.condition_rule_branch_any_of import ConditionRuleBranchAnyOf, ConditionRuleBranchAnyOfDict
 
 
 class Branch(SdkBaseModel):
@@ -13,7 +13,7 @@ class Branch(SdkBaseModel):
 
     position: int
     label: str | None
-    conditions: Condition4
+    conditions: ConditionRuleBranchAnyOf
     """A comparison ``{ field, op, value }`` or a group ``{ all: [...] }``, ``{ any: [...] }``, ``{ not: ... }``.
     Numeric ranges are inclusive."""
 
@@ -25,6 +25,6 @@ class BranchDict(TypedDict):
     id: str
     position: int
     label: str | None
-    conditions: Condition4Dict
+    conditions: ConditionRuleBranchAnyOfDict
     rate_type: RateTypeOrStr
     rate_value: int

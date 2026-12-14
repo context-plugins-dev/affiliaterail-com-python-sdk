@@ -6,8 +6,8 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
-from .enums.state1 import State1OrStr
-from .enums.type2 import Type2OrStr
+from .enums.state_finder_search import StateFinderSearchOrStr
+from .enums.type_finder_search import TypeFinderSearchOrStr
 
 
 class FinderSearch(SdkBaseModel):
@@ -18,7 +18,7 @@ class FinderSearch(SdkBaseModel):
     brand_id: str
     """Prefixed id (``fbr_…``)"""
 
-    type_: Type2OrStr = Field(alias="type")
+    type_: TypeFinderSearchOrStr = Field(alias="type")
     seed: str
     """What was searched: the topic, the competitor's domain or handle, the YouTube channel, or for ``clone`` the
     creators it started from"""
@@ -29,7 +29,7 @@ class FinderSearch(SdkBaseModel):
     label: str
     """What the app calls it in Recent searches"""
 
-    state: State1OrStr
+    state: StateFinderSearchOrStr
     found: int
     error: str | None
     credit_refunded: bool
@@ -48,11 +48,11 @@ class FinderSearchDict(TypedDict):
     id: str
     object_: Literal["finder_search"]
     brand_id: str
-    type_: Type2OrStr
+    type_: TypeFinderSearchOrStr
     seed: str
     country: str | None
     label: str
-    state: State1OrStr
+    state: StateFinderSearchOrStr
     found: int
     error: str | None
     credit_refunded: bool

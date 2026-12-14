@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.kind2 import Kind2OrStr
+from .enums.kind_finder_clone_seed import KindFinderCloneSeedOrStr
 
 
 class FinderCloneSeed(SdkBaseModel):
-    kind: Kind2OrStr
+    kind: KindFinderCloneSeedOrStr
     key: str
     """The stable key: a host, a lower-case handle, a YouTube channel ref or a podcast id"""
 
@@ -22,7 +22,7 @@ class FinderCloneSeed(SdkBaseModel):
 
 
 class FinderCloneSeedDict(TypedDict):
-    kind: Kind2OrStr
+    kind: KindFinderCloneSeedOrStr
     key: str
     url: str
     label: str

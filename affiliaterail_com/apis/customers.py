@@ -29,7 +29,7 @@ from ..models.customer_create import CustomerCreate, CustomerCreateDict
 from ..models.customer_list import CustomerList
 from ..models.customer_update import CustomerUpdate, CustomerUpdateDict
 from ..models.deleted import Deleted
-from ..models.enums.status1 import Status1OrStr
+from ..models.enums.status_refunded import StatusRefundedOrStr
 from ..models.unions.expand import Expand, ExpandDict
 from ..models.unions.include import Include, IncludeDict
 from ..server.server import Server
@@ -68,7 +68,7 @@ class Customers:
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
         partner_id: str | None = None,
-        status: Status1OrStr | None = None,
+        status: StatusRefundedOrStr | None = None,
         email: str | None = None,
         external_customer_id: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -235,7 +235,7 @@ class AsyncCustomers:
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
         partner_id: str | None = None,
-        status: Status1OrStr | None = None,
+        status: StatusRefundedOrStr | None = None,
         email: str | None = None,
         external_customer_id: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -403,7 +403,7 @@ class CustomersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
         partner_id: str | None = None,
-        status: Status1OrStr | None = None,
+        status: StatusRefundedOrStr | None = None,
         email: str | None = None,
         external_customer_id: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -440,7 +440,7 @@ class CustomersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[Expand | ExpandDict | None]("expand[]", expand),
                 param[Include | IncludeDict | None]("include[]", include),
                 param[str | None]("partner_id", partner_id),
-                param[Status1OrStr | None]("status", status),
+                param[StatusRefundedOrStr | None]("status", status),
                 param[str | None]("email", email),
                 param[str | None]("external_customer_id", external_customer_id),
             ],
@@ -579,7 +579,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
         partner_id: str | None = None,
-        status: Status1OrStr | None = None,
+        status: StatusRefundedOrStr | None = None,
         email: str | None = None,
         external_customer_id: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -616,7 +616,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[Expand | ExpandDict | None]("expand[]", expand),
                 param[Include | IncludeDict | None]("include[]", include),
                 param[str | None]("partner_id", partner_id),
-                param[Status1OrStr | None]("status", status),
+                param[StatusRefundedOrStr | None]("status", status),
                 param[str | None]("email", email),
                 param[str | None]("external_customer_id", external_customer_id),
             ],

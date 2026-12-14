@@ -4,11 +4,11 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, OptionalNullable, SdkBaseModel
-from .enums.type1 import Type1OrStr
+from .enums.type_finder_deal_rate import TypeFinderDealRateOrStr
 
 
 class FinderDealRate(SdkBaseModel):
-    type_: Type1OrStr = Field(alias="type")
+    type_: TypeFinderDealRateOrStr = Field(alias="type")
     rate_bps: OptionalNullable[int] = UNSET
     """Percent rates: basis points, 2000 is 20%"""
 
@@ -20,7 +20,7 @@ class FinderDealRate(SdkBaseModel):
 
 
 class FinderDealRateDict(TypedDict):
-    type_: Type1OrStr
+    type_: TypeFinderDealRateOrStr
     rate_bps: NotRequired[int | None]
     amount_minor: NotRequired[int | None]
     currency: NotRequired[str | None]

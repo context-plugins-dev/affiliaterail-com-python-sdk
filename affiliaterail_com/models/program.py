@@ -9,7 +9,7 @@ from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .enums.payout_method import PayoutMethodOrStr
 from .enums.payout_term import PayoutTermOrStr
 from .enums.processor import ProcessorOrStr
-from .enums.status_affiliaterail_com_programs_api import StatusAffiliaterailComProgramsApiOrStr
+from .enums.status_sequence import StatusSequenceOrStr
 from .program_stats import ProgramStats, ProgramStatsDict
 
 
@@ -24,7 +24,7 @@ class Program(SdkBaseModel):
     currency: str
     """ISO-4217"""
 
-    status: StatusAffiliaterailComProgramsApiOrStr
+    status: StatusSequenceOrStr
     subdomain: str
     custom_domain: str | None
     terms_url: str | None
@@ -58,7 +58,7 @@ class ProgramDict(TypedDict):
     product_name: str
     website_url: str
     currency: str
-    status: StatusAffiliaterailComProgramsApiOrStr
+    status: StatusSequenceOrStr
     subdomain: str
     custom_domain: str | None
     terms_url: str | None

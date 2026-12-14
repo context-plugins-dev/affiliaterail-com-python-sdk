@@ -113,7 +113,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/finder/credits/ledger`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_v1_finder_credits_ledger(*, kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_v1_finder_credits_ledger(*, kind: KindSearchOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `kind` — query · `limit` — query · `cursor` — query
 - **Returns (parsed)**: `FinderCreditEntryPage`
 - **Returns (raw)**: `ApiResult[FinderCreditEntryPage, GetV1FinderCreditsLedgerErrorBody]`
@@ -122,7 +122,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr` | `affiliaterail_com/models/enums/kind1_affiliaterail_com_recruit_affiliates_ai_api.py` |
+| `KindSearchOrStr` | `affiliaterail_com/models/enums/kind_search.py` |
 | `FinderCreditEntryPage` | `affiliaterail_com/models/finder_credit_entry_page.py` |
 | `GetV1FinderCreditsLedgerErrorBody` | `affiliaterail_com/errors/get_v1_finder_credits_ledger_error.py` |
 | `FinderError` | `affiliaterail_com/models/finder_error.py` |
@@ -183,7 +183,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/finder/lanes`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_v1_finder_lanes(*, brand_id: str | None = None, stage: Stage12OrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_v1_finder_lanes(*, brand_id: str | None = None, stage: StageGetV1FinderLanesOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `brand_id` — query · `stage` — query · `limit` — query · `cursor` — query
 - **Returns (parsed)**: `FinderLanePage`
 - **Returns (raw)**: `ApiResult[FinderLanePage, GetV1FinderLanesErrorBody]`
@@ -192,7 +192,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Stage12OrStr` | `affiliaterail_com/models/enums/stage12.py` |
+| `StageGetV1FinderLanesOrStr` | `affiliaterail_com/models/enums/stage_get_v1_finder_lanes.py` |
 | `FinderLanePage` | `affiliaterail_com/models/finder_lane_page.py` |
 | `GetV1FinderLanesErrorBody` | `affiliaterail_com/errors/get_v1_finder_lanes_error.py` |
 | `FinderError` | `affiliaterail_com/models/finder_error.py` |
@@ -347,7 +347,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/finder/saved`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_v1_finder_saved(*, brand_id: str | None = None, view: View1OrStr | None = None, channel: ChannelOrStr | None = None, fit: FitOrStr | None = None, search: str | None = None, country: str | None = None, language: str | None = None, competitor: str | None = None, stage: StageOrStr | None = None, has_email: HasEmailOrStr | None = None, assignee: str | None = None, list_id: str | None = None, sort: SortOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_v1_finder_saved(*, brand_id: str | None = None, view: ViewGetV1FinderSavedOrStr | None = None, channel: ChannelOrStr | None = None, fit: FitOrStr | None = None, search: str | None = None, country: str | None = None, language: str | None = None, competitor: str | None = None, stage: StageOrStr | None = None, has_email: HasEmailOrStr | None = None, assignee: str | None = None, list_id: str | None = None, sort: SortOrStr | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `brand_id` — query · `view` — query · `channel` — query · `fit` — query · `search` — query · `country` — query · `language` — query · `competitor` — query · `stage` — query · `has_email` — query · `assignee` — query · `list_id` — query · `sort` — query · `limit` — query · `cursor` — query
 - **Returns (parsed)**: `FinderSavedProspectPage`
 - **Returns (raw)**: `ApiResult[FinderSavedProspectPage, GetV1FinderSavedErrorBody]`
@@ -356,7 +356,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `View1OrStr` | `affiliaterail_com/models/enums/view1.py` |
+| `ViewGetV1FinderSavedOrStr` | `affiliaterail_com/models/enums/view_get_v1_finder_saved.py` |
 | `ChannelOrStr` | `affiliaterail_com/models/enums/channel.py` |
 | `FitOrStr` | `affiliaterail_com/models/enums/fit.py` |
 | `StageOrStr` | `affiliaterail_com/models/enums/stage.py` |
@@ -474,7 +474,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/finder/threads`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_v1_finder_threads(*, view: View2OrStr | None = None, filter_: FilterOrStr | None = None, inbox_id: str | None = None, owner_user_id: str | None = None, stage: StageOrStr | None = None, campaign_id: str | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_v1_finder_threads(*, view: ViewGetV1FinderThreadsOrStr | None = None, filter_: FilterOrStr | None = None, inbox_id: str | None = None, owner_user_id: str | None = None, stage: StageOrStr | None = None, campaign_id: str | None = None, limit: str | None = None, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `view` — query · `filter_` — query `filter` · `inbox_id` — query · `owner_user_id` — query · `stage` — query · `campaign_id` — query · `limit` — query · `cursor` — query
 - **Returns (parsed)**: `FinderThreadPage`
 - **Returns (raw)**: `ApiResult[FinderThreadPage, GetV1FinderThreadsErrorBody]`
@@ -483,7 +483,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `View2OrStr` | `affiliaterail_com/models/enums/view2.py` |
+| `ViewGetV1FinderThreadsOrStr` | `affiliaterail_com/models/enums/view_get_v1_finder_threads.py` |
 | `FilterOrStr` | `affiliaterail_com/models/enums/filter.py` |
 | `StageOrStr` | `affiliaterail_com/models/enums/stage.py` |
 | `FinderThreadPage` | `affiliaterail_com/models/finder_thread_page.py` |

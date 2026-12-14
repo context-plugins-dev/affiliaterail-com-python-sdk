@@ -13,10 +13,10 @@ class Deleted(SdkBaseModel):
     """Prefixed id (``part_…``)"""
 
     object_: str = Field(alias="object")
-    deleted: Literal["True"] = "True"
+    deleted: Literal[True] = True
 
 
 class DeletedDict(TypedDict):
     id: str
     object_: str
-    deleted: Literal["True"]
+    deleted: Literal[True]

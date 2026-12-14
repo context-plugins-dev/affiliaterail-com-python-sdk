@@ -161,15 +161,13 @@ from ..models.enums.channel import ChannelOrStr
 from ..models.enums.filter import FilterOrStr
 from ..models.enums.fit import FitOrStr
 from ..models.enums.has_email import HasEmailOrStr
-from ..models.enums.kind1_affiliaterail_com_recruit_affiliates_ai_api import (
-    Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr,
-)
+from ..models.enums.kind_search import KindSearchOrStr
 from ..models.enums.sort import SortOrStr
 from ..models.enums.stage import StageOrStr
-from ..models.enums.stage12 import Stage12OrStr
+from ..models.enums.stage_get_v1_finder_lanes import StageGetV1FinderLanesOrStr
 from ..models.enums.view import ViewOrStr
-from ..models.enums.view1 import View1OrStr
-from ..models.enums.view2 import View2OrStr
+from ..models.enums.view_get_v1_finder_saved import ViewGetV1FinderSavedOrStr
+from ..models.enums.view_get_v1_finder_threads import ViewGetV1FinderThreadsOrStr
 from ..models.finder_activity_page import FinderActivityPage
 from ..models.finder_ask import FinderAsk
 from ..models.finder_ask_create import FinderAskCreate, FinderAskCreateDict
@@ -420,7 +418,7 @@ class RecruitAffiliatesAi:
     def get_v1_finder_credits_ledger(
         self,
         *,
-        kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr | None = None,
+        kind: KindSearchOrStr | None = None,
         limit: str | None = None,
         cursor: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -548,7 +546,7 @@ class RecruitAffiliatesAi:
         self,
         *,
         brand_id: str | None = None,
-        stage: Stage12OrStr | None = None,
+        stage: StageGetV1FinderLanesOrStr | None = None,
         limit: str | None = None,
         cursor: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -902,7 +900,7 @@ class RecruitAffiliatesAi:
         self,
         *,
         brand_id: str | None = None,
-        view: View1OrStr | None = None,
+        view: ViewGetV1FinderSavedOrStr | None = None,
         channel: ChannelOrStr | None = None,
         fit: FitOrStr | None = None,
         search: str | None = None,
@@ -1156,7 +1154,7 @@ class RecruitAffiliatesAi:
     def get_v1_finder_threads(
         self,
         *,
-        view: View2OrStr | None = None,
+        view: ViewGetV1FinderThreadsOrStr | None = None,
         filter_: FilterOrStr | None = None,
         inbox_id: str | None = None,
         owner_user_id: str | None = None,
@@ -2070,7 +2068,7 @@ class AsyncRecruitAffiliatesAi:
     async def get_v1_finder_credits_ledger(
         self,
         *,
-        kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr | None = None,
+        kind: KindSearchOrStr | None = None,
         limit: str | None = None,
         cursor: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -2198,7 +2196,7 @@ class AsyncRecruitAffiliatesAi:
         self,
         *,
         brand_id: str | None = None,
-        stage: Stage12OrStr | None = None,
+        stage: StageGetV1FinderLanesOrStr | None = None,
         limit: str | None = None,
         cursor: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -2554,7 +2552,7 @@ class AsyncRecruitAffiliatesAi:
         self,
         *,
         brand_id: str | None = None,
-        view: View1OrStr | None = None,
+        view: ViewGetV1FinderSavedOrStr | None = None,
         channel: ChannelOrStr | None = None,
         fit: FitOrStr | None = None,
         search: str | None = None,
@@ -2812,7 +2810,7 @@ class AsyncRecruitAffiliatesAi:
     async def get_v1_finder_threads(
         self,
         *,
-        view: View2OrStr | None = None,
+        view: ViewGetV1FinderThreadsOrStr | None = None,
         filter_: FilterOrStr | None = None,
         inbox_id: str | None = None,
         owner_user_id: str | None = None,
@@ -3750,7 +3748,7 @@ class RecruitAffiliatesAiWithRawResponse(SecuredRawResponse[RawClient, Server, A
     def get_v1_finder_credits_ledger(
         self,
         *,
-        kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr | None = None,
+        kind: KindSearchOrStr | None = None,
         limit: str | None = None,
         cursor: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -3773,7 +3771,7 @@ class RecruitAffiliatesAiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             http_method="GET",
             url_template=self._server.default("/v1/finder/credits/ledger"),
             query_params=[
-                param[Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr | None]("kind", kind),
+                param[KindSearchOrStr | None]("kind", kind),
                 param[str | None]("limit", limit),
                 param[str | None]("cursor", cursor),
             ],
@@ -3882,7 +3880,7 @@ class RecruitAffiliatesAiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         self,
         *,
         brand_id: str | None = None,
-        stage: Stage12OrStr | None = None,
+        stage: StageGetV1FinderLanesOrStr | None = None,
         limit: str | None = None,
         cursor: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -3908,7 +3906,7 @@ class RecruitAffiliatesAiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             url_template=self._server.default("/v1/finder/lanes"),
             query_params=[
                 param[str | None]("brand_id", brand_id),
-                param[Stage12OrStr | None]("stage", stage),
+                param[StageGetV1FinderLanesOrStr | None]("stage", stage),
                 param[str | None]("limit", limit),
                 param[str | None]("cursor", cursor),
             ],
@@ -4237,7 +4235,7 @@ class RecruitAffiliatesAiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         self,
         *,
         brand_id: str | None = None,
-        view: View1OrStr | None = None,
+        view: ViewGetV1FinderSavedOrStr | None = None,
         channel: ChannelOrStr | None = None,
         fit: FitOrStr | None = None,
         search: str | None = None,
@@ -4284,7 +4282,7 @@ class RecruitAffiliatesAiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             url_template=self._server.default("/v1/finder/saved"),
             query_params=[
                 param[str | None]("brand_id", brand_id),
-                param[View1OrStr | None]("view", view),
+                param[ViewGetV1FinderSavedOrStr | None]("view", view),
                 param[ChannelOrStr | None]("channel", channel),
                 param[FitOrStr | None]("fit", fit),
                 param[str | None]("search", search),
@@ -4495,7 +4493,7 @@ class RecruitAffiliatesAiWithRawResponse(SecuredRawResponse[RawClient, Server, A
     def get_v1_finder_threads(
         self,
         *,
-        view: View2OrStr | None = None,
+        view: ViewGetV1FinderThreadsOrStr | None = None,
         filter_: FilterOrStr | None = None,
         inbox_id: str | None = None,
         owner_user_id: str | None = None,
@@ -4529,7 +4527,7 @@ class RecruitAffiliatesAiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             http_method="GET",
             url_template=self._server.default("/v1/finder/threads"),
             query_params=[
-                param[View2OrStr | None]("view", view),
+                param[ViewGetV1FinderThreadsOrStr | None]("view", view),
                 param[FilterOrStr | None]("filter", filter_),
                 param[str | None]("inbox_id", inbox_id),
                 param[str | None]("owner_user_id", owner_user_id),
@@ -5430,7 +5428,7 @@ class AsyncRecruitAffiliatesAiWithRawResponse(SecuredRawResponse[AsyncRawClient,
     async def get_v1_finder_credits_ledger(
         self,
         *,
-        kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr | None = None,
+        kind: KindSearchOrStr | None = None,
         limit: str | None = None,
         cursor: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -5453,7 +5451,7 @@ class AsyncRecruitAffiliatesAiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             http_method="GET",
             url_template=self._server.default("/v1/finder/credits/ledger"),
             query_params=[
-                param[Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr | None]("kind", kind),
+                param[KindSearchOrStr | None]("kind", kind),
                 param[str | None]("limit", limit),
                 param[str | None]("cursor", cursor),
             ],
@@ -5562,7 +5560,7 @@ class AsyncRecruitAffiliatesAiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         self,
         *,
         brand_id: str | None = None,
-        stage: Stage12OrStr | None = None,
+        stage: StageGetV1FinderLanesOrStr | None = None,
         limit: str | None = None,
         cursor: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -5588,7 +5586,7 @@ class AsyncRecruitAffiliatesAiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             url_template=self._server.default("/v1/finder/lanes"),
             query_params=[
                 param[str | None]("brand_id", brand_id),
-                param[Stage12OrStr | None]("stage", stage),
+                param[StageGetV1FinderLanesOrStr | None]("stage", stage),
                 param[str | None]("limit", limit),
                 param[str | None]("cursor", cursor),
             ],
@@ -5917,7 +5915,7 @@ class AsyncRecruitAffiliatesAiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         self,
         *,
         brand_id: str | None = None,
-        view: View1OrStr | None = None,
+        view: ViewGetV1FinderSavedOrStr | None = None,
         channel: ChannelOrStr | None = None,
         fit: FitOrStr | None = None,
         search: str | None = None,
@@ -5964,7 +5962,7 @@ class AsyncRecruitAffiliatesAiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             url_template=self._server.default("/v1/finder/saved"),
             query_params=[
                 param[str | None]("brand_id", brand_id),
-                param[View1OrStr | None]("view", view),
+                param[ViewGetV1FinderSavedOrStr | None]("view", view),
                 param[ChannelOrStr | None]("channel", channel),
                 param[FitOrStr | None]("fit", fit),
                 param[str | None]("search", search),
@@ -6175,7 +6173,7 @@ class AsyncRecruitAffiliatesAiWithRawResponse(SecuredRawResponse[AsyncRawClient,
     async def get_v1_finder_threads(
         self,
         *,
-        view: View2OrStr | None = None,
+        view: ViewGetV1FinderThreadsOrStr | None = None,
         filter_: FilterOrStr | None = None,
         inbox_id: str | None = None,
         owner_user_id: str | None = None,
@@ -6209,7 +6207,7 @@ class AsyncRecruitAffiliatesAiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             http_method="GET",
             url_template=self._server.default("/v1/finder/threads"),
             query_params=[
-                param[View2OrStr | None]("view", view),
+                param[ViewGetV1FinderThreadsOrStr | None]("view", view),
                 param[FilterOrStr | None]("filter", filter_),
                 param[str | None]("inbox_id", inbox_id),
                 param[str | None]("owner_user_id", owner_user_id),

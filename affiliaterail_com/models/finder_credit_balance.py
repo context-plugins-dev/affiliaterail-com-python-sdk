@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
-from .enums.kind1_affiliaterail_com_recruit_affiliates_ai_api import Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr
+from .enums.kind_search import KindSearchOrStr
 
 
 class FinderCreditBalance(SdkBaseModel):
-    kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr
+    kind: KindSearchOrStr
     allowance: int | None
     """This period's allowance. Null means no limit."""
 
@@ -22,7 +22,7 @@ class FinderCreditBalance(SdkBaseModel):
 
 
 class FinderCreditBalanceDict(TypedDict):
-    kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr
+    kind: KindSearchOrStr
     allowance: int | None
     spent: int
     remaining: int | None

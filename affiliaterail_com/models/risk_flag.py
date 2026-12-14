@@ -8,7 +8,7 @@ from typing_extensions import TypedDict
 from ..core import RFC3339DateTime, SdkBaseModel
 from .customer_affiliaterail_com_risk_api import CustomerAffiliaterailComRiskApi, CustomerAffiliaterailComRiskApiDict
 from .enums.severity import SeverityOrStr
-from .enums.status1_affiliaterail_com_risk_api import Status1AffiliaterailComRiskApiOrStr
+from .enums.status_open import StatusOpenOrStr
 from .partner_affiliaterail_com_risk_api import PartnerAffiliaterailComRiskApi, PartnerAffiliaterailComRiskApiDict
 
 
@@ -19,7 +19,7 @@ class RiskFlag(SdkBaseModel):
     object_: Literal["risk_flag"] = Field(default="risk_flag", alias="object")
     kind: str
     severity: SeverityOrStr
-    status: Status1AffiliaterailComRiskApiOrStr
+    status: StatusOpenOrStr
     evidence: dict[str, Any]
     """What the check saw: rates, ids, windows"""
 
@@ -39,7 +39,7 @@ class RiskFlagDict(TypedDict):
     object_: Literal["risk_flag"]
     kind: str
     severity: SeverityOrStr
-    status: Status1AffiliaterailComRiskApiOrStr
+    status: StatusOpenOrStr
     evidence: dict[str, Any]
     partner: PartnerAffiliaterailComRiskApiDict | None
     customer: CustomerAffiliaterailComRiskApiDict | None

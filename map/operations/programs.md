@@ -29,7 +29,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/programs/{id}`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_v1_programs_by_id(id_: str, *, expand: Expand | ExpandDict | None = None, include: Include1 | Include1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_v1_programs_by_id(id_: str, *, expand: Expand | ExpandDict | None = None, include: IncludeGetV1ProgramsById | IncludeGetV1ProgramsByIdDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `expand` — query `expand[]` · `include` — query `include[]`
 - **Returns (parsed)**: `Program`
@@ -41,8 +41,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | --- | --- |
 | `Expand` | `affiliaterail_com/models/unions/expand.py` |
 | `ExpandDict` | `affiliaterail_com/models/unions/expand.py` |
-| `Include1` | `affiliaterail_com/models/unions/include1.py` |
-| `Include1Dict` | `affiliaterail_com/models/unions/include1.py` |
+| `IncludeGetV1ProgramsById` | `affiliaterail_com/models/unions/include_get_v1_programs_by_id.py` |
+| `IncludeGetV1ProgramsByIdDict` | `affiliaterail_com/models/unions/include_get_v1_programs_by_id.py` |
 | `Program` | `affiliaterail_com/models/program.py` |
 | `GetV1ProgramsByIdErrorBody` | `affiliaterail_com/errors/get_v1_programs_by_id_error.py` |
 | `Error` | `affiliaterail_com/models/error.py` |

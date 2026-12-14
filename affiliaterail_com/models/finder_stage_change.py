@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.stage7 import Stage7OrStr
+from .enums.stage_finder_stage_change import StageFinderStageChangeOrStr
 
 
 class FinderStageChange(SdkBaseModel):
-    stage: Stage7OrStr
+    stage: StageFinderStageChangeOrStr
     """``activated`` can't be set by hand: agree the terms and add them to AffiliateRail in the app."""
 
     reason: Optional[str] = UNSET
@@ -18,6 +18,6 @@ class FinderStageChange(SdkBaseModel):
 
 
 class FinderStageChangeDict(TypedDict):
-    stage: Stage7OrStr
+    stage: StageFinderStageChangeOrStr
     reason: NotRequired[str]
     lane_id: NotRequired[str]

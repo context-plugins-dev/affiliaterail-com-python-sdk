@@ -26,7 +26,7 @@ from ..errors.post_v1_partners_by_id_sso_error import (
 )
 from ..errors.post_v1_partners_error import PostV1PartnersErrorBody, post_v1_partners_error_mapper
 from ..models.deleted import Deleted
-from ..models.enums.status1_affiliaterail_com_partners_api import Status1AffiliaterailComPartnersApiOrStr
+from ..models.enums.status_pending import StatusPendingOrStr
 from ..models.magic_link import MagicLink
 from ..models.partner import Partner
 from ..models.partner_create import PartnerCreate, PartnerCreateDict
@@ -71,7 +71,7 @@ class Partners:
         ending_before: str | None = None,
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
-        status: Status1AffiliaterailComPartnersApiOrStr | None = None,
+        status: StatusPendingOrStr | None = None,
         group_id: str | None = None,
         email: str | None = None,
         handle: str | None = None,
@@ -169,8 +169,8 @@ class Partners:
         Raises:
             ApiError: Invalid request Missing or unknown API key Key lacks the required scope No such object in your
                 organization Email or handle already in use; the record you collided with rides along The request was
-                understood and refused Rate limited: see Retry-After ``error`` is ``Error | V1Partners409Error1 |
-                RawError``."""
+                understood and refused Rate limited: see Retry-After ``error`` is ``Error |
+                V1Partners409ErrorPostV1Partners | RawError``."""
         return unwrap(self._with_raw_response.post_v1_partners(body, request_options=request_options))
 
     def post_v1_partners_by_id(
@@ -263,7 +263,7 @@ class AsyncPartners:
         ending_before: str | None = None,
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
-        status: Status1AffiliaterailComPartnersApiOrStr | None = None,
+        status: StatusPendingOrStr | None = None,
         group_id: str | None = None,
         email: str | None = None,
         handle: str | None = None,
@@ -361,8 +361,8 @@ class AsyncPartners:
         Raises:
             ApiError: Invalid request Missing or unknown API key Key lacks the required scope No such object in your
                 organization Email or handle already in use; the record you collided with rides along The request was
-                understood and refused Rate limited: see Retry-After ``error`` is ``Error | V1Partners409Error1 |
-                RawError``."""
+                understood and refused Rate limited: see Retry-After ``error`` is ``Error |
+                V1Partners409ErrorPostV1Partners | RawError``."""
         return unwrap(await self._with_raw_response.post_v1_partners(body, request_options=request_options))
 
     async def post_v1_partners_by_id(
@@ -460,7 +460,7 @@ class PartnersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         ending_before: str | None = None,
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
-        status: Status1AffiliaterailComPartnersApiOrStr | None = None,
+        status: StatusPendingOrStr | None = None,
         group_id: str | None = None,
         email: str | None = None,
         handle: str | None = None,
@@ -496,7 +496,7 @@ class PartnersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
                 param[str | None]("ending_before", ending_before),
                 param[Expand | ExpandDict | None]("expand[]", expand),
                 param[Include | IncludeDict | None]("include[]", include),
-                param[Status1AffiliaterailComPartnersApiOrStr | None]("status", status),
+                param[StatusPendingOrStr | None]("status", status),
                 param[str | None]("group_id", group_id),
                 param[str | None]("email", email),
                 param[str | None]("handle", handle),
@@ -663,7 +663,7 @@ class AsyncPartnersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         ending_before: str | None = None,
         expand: Expand | ExpandDict | None = None,
         include: Include | IncludeDict | None = None,
-        status: Status1AffiliaterailComPartnersApiOrStr | None = None,
+        status: StatusPendingOrStr | None = None,
         group_id: str | None = None,
         email: str | None = None,
         handle: str | None = None,
@@ -699,7 +699,7 @@ class AsyncPartnersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
                 param[str | None]("ending_before", ending_before),
                 param[Expand | ExpandDict | None]("expand[]", expand),
                 param[Include | IncludeDict | None]("include[]", include),
-                param[Status1AffiliaterailComPartnersApiOrStr | None]("status", status),
+                param[StatusPendingOrStr | None]("status", status),
                 param[str | None]("group_id", group_id),
                 param[str | None]("email", email),
                 param[str | None]("handle", handle),

@@ -6,7 +6,7 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
-from .enums.kind1_affiliaterail_com_recruit_affiliates_ai_api import Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr
+from .enums.kind_search import KindSearchOrStr
 
 
 class FinderCreditEntry(SdkBaseModel):
@@ -14,7 +14,7 @@ class FinderCreditEntry(SdkBaseModel):
     """Prefixed id (``fce_…``)"""
 
     object_: Literal["finder_credit_entry"] = Field(default="finder_credit_entry", alias="object")
-    kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr
+    kind: KindSearchOrStr
     amount: int
     """Negative for a spend, positive for a refund or a bonus"""
 
@@ -32,7 +32,7 @@ class FinderCreditEntry(SdkBaseModel):
 class FinderCreditEntryDict(TypedDict):
     id: str
     object_: Literal["finder_credit_entry"]
-    kind: Kind1AffiliaterailComRecruitAffiliatesAiApiOrStr
+    kind: KindSearchOrStr
     amount: int
     reason: str
     related_id: str | None

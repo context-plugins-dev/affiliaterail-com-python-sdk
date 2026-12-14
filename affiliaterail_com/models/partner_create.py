@@ -6,10 +6,7 @@ from pydantic import EmailStr
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .enums.status2_affiliaterail_com_partners_api import (
-    Status2AffiliaterailComPartnersApi,
-    Status2AffiliaterailComPartnersApiOrStr,
-)
+from .enums.status_partner_create import StatusPartnerCreate, StatusPartnerCreateOrStr
 
 
 class PartnerCreate(SdkBaseModel):
@@ -28,7 +25,7 @@ class PartnerCreate(SdkBaseModel):
     group_id: Optional[str] = UNSET
     """Prefixed id (``grp_…``)"""
 
-    status: Status2AffiliaterailComPartnersApiOrStr = Status2AffiliaterailComPartnersApi.ACTIVE
+    status: StatusPartnerCreateOrStr = StatusPartnerCreate.ACTIVE
     """``pending`` puts the partner in the review queue instead of activating them"""
 
     metadata: OptionalNullable[dict[str, Any]] = UNSET
@@ -45,5 +42,5 @@ class PartnerCreateDict(TypedDict):
     country_code: NotRequired[str]
     handle: NotRequired[str]
     group_id: NotRequired[str]
-    status: NotRequired[Status2AffiliaterailComPartnersApiOrStr]
+    status: NotRequired[StatusPartnerCreateOrStr]
     metadata: NotRequired[dict[str, Any] | None]

@@ -22,7 +22,7 @@ from ..errors.post_v1_risk_flags_by_id_resolve_error import (
     PostV1RiskFlagsByIdResolveErrorBody,
     post_v1_risk_flags_by_id_resolve_error_mapper,
 )
-from ..models.enums.status1_affiliaterail_com_risk_api import Status1AffiliaterailComRiskApiOrStr
+from ..models.enums.status_open import StatusOpenOrStr
 from ..models.risk_flag import RiskFlag
 from ..models.risk_flag_list import RiskFlagList
 from ..models.risk_flag_resolve import RiskFlagResolve, RiskFlagResolveDict
@@ -37,7 +37,7 @@ class Risk:
         self,
         program_id: str,
         *,
-        status: Status1AffiliaterailComRiskApiOrStr | None = None,
+        status: StatusOpenOrStr | None = None,
         partner_id: str | None = None,
         limit: str | None = None,
         offset: str | None = None,
@@ -135,7 +135,7 @@ class AsyncRisk:
         self,
         program_id: str,
         *,
-        status: Status1AffiliaterailComRiskApiOrStr | None = None,
+        status: StatusOpenOrStr | None = None,
         partner_id: str | None = None,
         limit: str | None = None,
         offset: str | None = None,
@@ -232,7 +232,7 @@ class RiskWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         self,
         program_id: str,
         *,
-        status: Status1AffiliaterailComRiskApiOrStr | None = None,
+        status: StatusOpenOrStr | None = None,
         partner_id: str | None = None,
         limit: str | None = None,
         offset: str | None = None,
@@ -259,7 +259,7 @@ class RiskWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/v1/risk_flags"),
             query_params=[
                 param[str]("program_id", program_id),
-                param[Status1AffiliaterailComRiskApiOrStr | None]("status", status),
+                param[StatusOpenOrStr | None]("status", status),
                 param[str | None]("partner_id", partner_id),
                 param[str | None]("limit", limit),
                 param[str | None]("offset", offset),
@@ -331,7 +331,7 @@ class AsyncRiskWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         self,
         program_id: str,
         *,
-        status: Status1AffiliaterailComRiskApiOrStr | None = None,
+        status: StatusOpenOrStr | None = None,
         partner_id: str | None = None,
         limit: str | None = None,
         offset: str | None = None,
@@ -358,7 +358,7 @@ class AsyncRiskWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default("/v1/risk_flags"),
             query_params=[
                 param[str]("program_id", program_id),
-                param[Status1AffiliaterailComRiskApiOrStr | None]("status", status),
+                param[StatusOpenOrStr | None]("status", status),
                 param[str | None]("partner_id", partner_id),
                 param[str | None]("limit", limit),
                 param[str | None]("offset", offset),

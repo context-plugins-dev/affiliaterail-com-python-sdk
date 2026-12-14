@@ -10,7 +10,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/risk_flags`
 - **Auth**: `bearer_auth`
-- **Signature**: `def get_v1_risk_flags(program_id: str, *, status: Status1AffiliaterailComRiskApiOrStr | None = None, partner_id: str | None = None, limit: str | None = None, offset: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_v1_risk_flags(program_id: str, *, status: StatusOpenOrStr | None = None, partner_id: str | None = None, limit: str | None = None, offset: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `program_id`
 - **Params**: `program_id` — query · `status` — query · `partner_id` — query · `limit` — query · `offset` — query
 - **Returns (parsed)**: `RiskFlagList`
@@ -20,7 +20,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Status1AffiliaterailComRiskApiOrStr` | `affiliaterail_com/models/enums/status1_affiliaterail_com_risk_api.py` |
+| `StatusOpenOrStr` | `affiliaterail_com/models/enums/status_open.py` |
 | `RiskFlagList` | `affiliaterail_com/models/risk_flag_list.py` |
 | `GetV1RiskFlagsErrorBody` | `affiliaterail_com/errors/get_v1_risk_flags_error.py` |
 | `Error` | `affiliaterail_com/models/error.py` |
